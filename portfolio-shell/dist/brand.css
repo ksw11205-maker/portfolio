@@ -184,9 +184,6 @@ html.intro-pending{background:#08090b}
 
 /* Only the backdrop is revealed by the portal; the real logo follows afterward. */
 .hero-brand[data-intro-logo="waiting"] .brand-trigger{opacity:0;visibility:hidden}
-/* Loading artwork has a different projection. Never show it before a live frame. */
-.hero-brand .brand-poster{opacity:0}
-.hero-brand[data-render-state="fallback"] .brand-poster{opacity:1}
 .intro-closed .header,
 .intro-closed .hero-bottom{opacity:0}
 .hero-brand[data-intro-logo] .brand-stage canvas,

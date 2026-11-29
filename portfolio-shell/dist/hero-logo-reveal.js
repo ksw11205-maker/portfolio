@@ -1,4 +1,4 @@
-// Keep the flat contour present until the actual model can crossfade in place.
+// Reveal the hero logo after the intro opens.
 export function prepareHeroLogoReveal(brand,{reduced}){
   const trigger=brand?.querySelector('.brand-trigger');
   if(!trigger)return {open(){return Promise.resolve();},cancel(){}};
@@ -12,7 +12,7 @@ export function prepareHeroLogoReveal(brand,{reduced}){
   };
   const start=(allowPoster=false)=>{
     if(!opened||ended||animation)return;
-    if(!allowPoster&&!['ready','fallback'].includes(brand.dataset.renderState))return;
+    if(!allowPoster&&!['ready','fallback','poster'].includes(brand.dataset.renderState))return;
     if(reduced.matches){finish();return;}
     clearTimeout(deadline);
     brand.dataset.introLogo='revealing';
