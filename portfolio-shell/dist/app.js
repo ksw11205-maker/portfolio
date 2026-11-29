@@ -1,6 +1,6 @@
 import {art} from './scripts/archive-cover.js';
 import {projects,questions,CONTACT_EMAIL} from './data.js';
-import {preparePortfolioIntro} from './intro.js?v=logo-handoff';
+import {preparePortfolioIntro} from './intro.js';
 import {aboutSection,toolsSection} from './profile-sections.js?v=profile-sections';
 import {initSectionFlow} from './section-flow.js';
 import {initScrollMotion} from './scroll-motion.js';
