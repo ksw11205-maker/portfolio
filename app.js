@@ -4,9 +4,9 @@ import {preparePortfolioIntro} from './intro.js';
 import {aboutSection,toolsSection} from './profile-sections.js?v=profile-sections';
 import {initSectionFlow} from './section-flow.js';
 import {initScrollMotion} from './scroll-motion.js';
-import {initBrandModel} from './brand-model.js';
-import {initObjectMotion} from './object-motion.js';
-import {initHeroWaves} from './hero-waves.js';
+import {initBrandModel} from './brand-model.js?v=three-fix-20261129';
+import {initObjectMotion} from './object-motion.js?v=three-fix-20261129';
+import {initHeroWaves} from './hero-waves.js?v=three-fix-20261129';
 const toolLogos = [
 {name:'Figma',src:'/portfolio/assets/tools/figma.svg'},
 {name:'Adobe Photoshop',src:'/portfolio/assets/tools/photoshop.svg'},

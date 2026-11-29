@@ -137,7 +137,7 @@ export function initObjectMotion({reduced}){
     }
     if(item.loading||item.renderer||item.failed||!builders[item.kind])return;item.loading=true;
     try{
-      const T=await import('./vendor/three/three.module.min.js');if(disposed)return;
+      const T=await import('./vendor/three/three.module.min.js?v=three-fix-20261129');if(disposed)return;
       item.renderer=new T.WebGLRenderer({canvas:item.canvas,alpha:true,antialias:true,powerPreference:'low-power'});
       item.renderer.setClearColor(0,0);item.renderer.outputColorSpace=T.SRGBColorSpace;item.renderer.toneMapping=T.NeutralToneMapping;item.renderer.toneMappingExposure=.85;
       item.scene=new T.Scene();item.camera=new T.OrthographicCamera(-2,2,2,-2,.1,30);item.camera.position.set(0,0,10);

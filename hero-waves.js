@@ -15,8 +15,8 @@ export async function initHeroWaves({hero,reduced,amplitude=1,motionLimit=Infini
   function size(){if(!renderer)return;const w=hero.clientWidth,h=hero.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.3));renderer.setSize(w,h,false);material.uniforms.uAspect.value=w/h;wake();}
   function sync(){hero.classList.toggle('is-sleeping',!visible||document.hidden);if(!visible||document.hidden){cancelAnimationFrame(frame);frame=0;last=0;}else wake();}
   try{
-    const T=await import('./vendor/three/three.module.min.js');
-    texture=await new T.TextureLoader().loadAsync('/portfolio/assets/hero/blue-chrome.jpg');if(disposed)return;
+    const T=await import('./vendor/three/three.module.min.js?v=three-fix-20261129');
+    texture=await new T.TextureLoader().loadAsync('/assets/hero/blue-chrome.jpg');if(disposed)return;
     renderer=new T.WebGLRenderer({canvas,alpha:false,antialias:false,powerPreference:'low-power'});
     renderer.setClearColor(0x08090b,1);scene=new T.Scene();camera=new T.OrthographicCamera(-1,1,1,-1,0,2);camera.position.z=1;
     material=new T.ShaderMaterial({uniforms:{uImage:{value:texture},uTime:{value:0},uAspect:{value:1.6},uImageAspect:{value:texture.image.width/texture.image.height},uAmplitude:{value:amplitude}},

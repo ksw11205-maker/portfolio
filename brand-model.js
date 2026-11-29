@@ -118,7 +118,7 @@ export function initBrandModel({host,reduced,tilt=false}) {
   async function init(){
     if(loading||renderer||failed||destroyed)return;loading=true;
     try{
-      const T=await import('./vendor/three/three.module.min.js');
+      const T=await import('./vendor/three/three.module.min.js?v=three-fix-20261129');
       if(destroyed)return;
       renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
       renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;
