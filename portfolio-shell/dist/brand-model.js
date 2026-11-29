@@ -15,6 +15,9 @@ export function initBrandModel({host,reduced,tilt=false}) {
   let renderWidth=0,renderHeight=0,renderRatio=0;
   let materialization=host.dataset.introLogo==='waiting'?0:1;
   const introActive=()=>tilt&&(document.body.classList.contains('intro-active')||['waiting','revealing'].includes(host.dataset.introLogo));
+  const pointerRegion=tilt?host.closest(".hero"):host;
+  pointerRegion.addEventListener("pointermove",e=>{if(!tilt||introActive()||!fine.matches||e.pointerType==="touch")return;const box=pointerRegion.getBoundingClientRect();targetTiltX=(e.clientX-box.left)/box.width*2-1;targetTiltY=(e.clientY-box.top)/box.height*2-1;wake();});
+  pointerRegion.addEventListener("pointerleave",()=>{targetTiltX=targetTiltY=0;wake();});
   panel.dataset.initialized='true';
   const animationsAllowed=()=>!reduced.matches&&!document.hidden&&!document.body.classList.contains('motion-paused');
   function placePanel(){
@@ -51,16 +54,6 @@ export function initBrandModel({host,reduced,tilt=false}) {
   fine.addEventListener('change',()=>{syncPanel();updateDisclosure();});
   addEventListener('resize',placePanel);
   addEventListener('scroll',()=>{if(hovered){hovered=false;pinned=false;updateDisclosure();}else placePanel();},{passive:true});
-  if(!canvas){
-    host.dataset.renderState='poster';
-    syncPanel();updateDisclosure();
-    return;
-  }
-
-  const pointerRegion=tilt?host.closest(".hero"):host;
-  pointerRegion.addEventListener("pointermove",e=>{if(!tilt||introActive()||!fine.matches||e.pointerType==="touch")return;const box=pointerRegion.getBoundingClientRect();targetTiltX=(e.clientX-box.left)/box.width*2-1;targetTiltY=(e.clientY-box.top)/box.height*2-1;wake();});
-  pointerRegion.addEventListener("pointerleave",()=>{targetTiltX=targetTiltY=0;wake();});
-
   function frame(now){
     running=0;if(!renderer||!visible||document.hidden||destroyed)return;
     const dt=Math.min(previous?(now-previous)/1000:1/60,.04);previous=now;

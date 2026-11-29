@@ -1,5 +1,5 @@
 // Give first-frame rendering a bounded head start behind the closed portal.
-// Slow or failed assets must never trap visitors in the loading screen.
+// A slow GPU or failed asset must never trap visitors in the loading screen.
 export function prepareHeroReadiness(hero,{timeout=1500}={}){
   let done=false,observer,timer,resolveReady;
   const ready=new Promise(resolve=>resolveReady=resolve);
@@ -10,7 +10,7 @@ export function prepareHeroReadiness(hero,{timeout=1500}={}){
     poster?.removeEventListener('load',onPoster);poster?.removeEventListener('error',onPoster);
     resolveReady();
   };
-  const check=()=>{if(posterReady&&fontReady&&(!brand||['ready','fallback','poster'].includes(brand.dataset.renderState)))finish();};
+  const check=()=>{if(posterReady&&fontReady&&(!brand||['ready','fallback'].includes(brand.dataset.renderState)))finish();};
   const onPoster=()=>{
     const decoded=poster?.decode?poster.decode():Promise.resolve();
     Promise.resolve(decoded).catch(()=>{}).then(()=>{posterReady=true;check();});
