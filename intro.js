@@ -1,13 +1,11 @@
 import {brandShape} from './brand-shape.js';
 import {prepareHeroReadiness} from './intro-readiness.js';
-import {prepareHeroLogoReveal} from './hero-logo-reveal.js';
-let active=null,heroLogoReveal=null;
+let active=null;
 export function preparePortfolioIntro({app,reduced,force=false}){
   const state={blocksHero:false};
   const reveal=()=>document.documentElement.classList.remove('intro-pending');
   if(!document.querySelector('.hero')||location.pathname.startsWith('/portfolio/work/')){reveal();return state;}
   if(active){if(!force)return active.state;active.finish();}
-  heroLogoReveal?.cancel();heroLogoReveal=null;
   const navigation=performance.getEntriesByType('navigation')[0]?.type;
   const deep=location.hash&&!['#home','#main'].includes(location.hash);
   if(reduced.matches||(!force&&(navigation==='back_forward'||(deep&&navigation!=='reload')))){reveal();return state;}
@@ -29,13 +27,14 @@ export function preparePortfolioIntro({app,reduced,force=false}){
   const roots=[app,document.querySelector('.skip')].filter(Boolean),inert=roots.map(r=>r.inert);
   const previousOverflow=document.documentElement.style.overflow,previousBody=document.body.style.overflow;
   const animations=[];let finished=false,openTimer,watchdog,preparation;
-  const logoReveal=prepareHeroLogoReveal(document.querySelector('.hero-brand'),{reduced});heroLogoReveal=logoReveal;
-  const finish=(showLogo=false)=>{
+  const brand=document.querySelector('.hero-brand');
+  brand.dataset.introLogo='waiting';
+  const finish=()=>{
     if(finished)return;finished=true;clearTimeout(openTimer);clearTimeout(watchdog);
     preparation?.cancel();animations.forEach(a=>a.cancel());overlay.remove();reveal();state.blocksHero=false;
     roots.forEach((r,i)=>r.inert=inert[i]);document.documentElement.style.overflow=previousOverflow;document.body.style.overflow=previousBody;
     document.body.classList.remove('intro-active','intro-closed');active=null;
-    if(showLogo===true)logoReveal.open();else logoReveal.cancel();
+    brand.dataset.introLogo='shown';
     reduced.removeEventListener('change',finish);removeEventListener('pagehide',finish);removeEventListener('keydown',skip);
     dispatchEvent(new Event('portfolio:intro-complete'));dispatchEvent(new Event('resize'));
   };
@@ -62,19 +61,10 @@ export function preparePortfolioIntro({app,reduced,force=false}){
     [document.querySelector('.header'),document.querySelector('.hero-bottom')].filter(Boolean).forEach(node=>{
       animations.push(node.animate([{opacity:0},{opacity:1}],{duration:600,delay:700,easing:'ease-out',fill:'both'}));
     });
-    // Both surfaces share a contour and a centre. The flat mark dissolves as
-    // the actual bevelled mesh gains depth and turns into the studio light.
-    openTimer=setTimeout(()=>{
-      if(finished)return;
-      logoReveal.open().then(()=>{
-      if(finished)return;
-      const dissolve=mark.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'});
-      animations.push(dissolve);
-      dissolve.finished.then(()=>finish(true)).catch(()=>{});
-      });
-    },1150);
+    // Swap the flat mark and the hero model in the same frame.
+    travel.finished.then(finish).catch(()=>{});
   },180);
-  watchdog=setTimeout(()=>finish(true),3500);
+  watchdog=setTimeout(finish,3500);
   addEventListener('keydown',skip);addEventListener('pagehide',finish,{once:true});reduced.addEventListener('change',finish,{once:true});
   return state;
 }
