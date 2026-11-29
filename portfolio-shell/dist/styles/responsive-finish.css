@@ -1,43 +1,5 @@
-/* Keep the shell navigation on one line while preserving full link targets. */
 body:not([data-project]) #app > .header {
   max-inline-size: calc(100% - 24px);
-}
-
-@media (max-width: 900px) {
-  body:not([data-project]) #app > .header {
-    inline-size: min(100% - 24px, 372px);
-    block-size: auto;
-    min-block-size: 52px;
-    padding: 3px 7px;
-    gap: 2px;
-  }
-
-  body:not([data-project]) #app > .header .monogram {
-    inline-size: 42px;
-    min-block-size: 44px;
-    justify-content: center;
-  }
-
-  body:not([data-project]) #app > .header nav {
-    display: flex !important;
-    position: static;
-    flex: 1;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    justify-content: space-between;
-    gap: 0;
-    min-inline-size: 0;
-  }
-
-  body:not([data-project]) #app > .header nav a {
-    min-block-size: 44px;
-    padding-inline: clamp(5px, 1.75vw, 9px);
-    letter-spacing: .015em;
-    white-space: nowrap;
-  }
-
-  body:not([data-project]) #app > .header nav a[aria-current]::after { left: 50%; translate: -50% 0; }
 }
 
 body[data-case-entry] .case-shared__links {
