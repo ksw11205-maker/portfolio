@@ -62,16 +62,13 @@
   width: var(--card-width);
   max-width: none;
   padding: clamp(24px, 3.1vw, 44px);
-  border: 0;
-  border-radius: 12px;
-  background: linear-gradient(128deg, #fafcff 5%, #e6edf8 34%, #fbfdff 56%, #bfcadd 100%);
-  box-shadow: 0 15px 32px #0a1c5540;
+  border-radius: 5px;
   transform: translate3d(var(--card-x, 0px), var(--card-y, 0px), 0) rotate(-5deg)
     rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg));
 }
 
 #contact .contact-card::after {
-  background: linear-gradient(146deg, transparent 0 60%, #698abc26 60% 61%, transparent 61%);
+  background: repeating-linear-gradient(0deg, transparent 0 1px, #29374512 1px 2px, #ffffff16 2px 3px);
 }
 #contact .contact-card-identity { padding-inline-end: 52px; }
 #contact .contact-card-name { color: #132952; filter: none; text-shadow: none; }
@@ -120,9 +117,36 @@ body:has(#contact) > #app > .site-footer.is-light {
 
 body:has(.header [data-nav="contact"][aria-current]) .scroll-guide {
   color: #123068;
-  background: #eff4ff;
+  background: transparent;
   border-radius: 24px;
   min-height: 70px;
 }
 
 body:has(.header [data-nav="contact"][aria-current]) .scroll-guide-track { height: 38px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #contact .contact-background::before {
+    transform-origin: right center;
+    animation: contact-cobalt-drift 8s ease-in-out infinite alternate;
+  }
+
+  #contact .contact-background::after {
+    transform-origin: right bottom;
+    animation: contact-silver-drift 6s ease-in-out infinite alternate;
+  }
+
+  .motion-paused #contact .contact-background::before,
+  .motion-paused #contact .contact-background::after {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes contact-cobalt-drift {
+  from { transform: scale(1.03); }
+  to { transform: scale(1.16) skewY(-4deg); }
+}
+
+@keyframes contact-silver-drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.18, 1.4) skewX(-5deg); }
+}
